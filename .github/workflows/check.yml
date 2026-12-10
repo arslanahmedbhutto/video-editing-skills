@@ -1,0 +1,21 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core && pip install numpy pillow
+      - name: Scripts compile
+        run: python -m compileall -q plugins tools install.py && for f in plugins/*/skills/lecture-edit/scripts/*.js; do node --check "$f"; done
+      - name: Every effect renders in both shapes
+        run: |
+          fx=plugins/arslan-video-editing/skills/video-effects-20/scripts/effects.py
+          for e in $(python $fx list | cut -d' ' -f1); do for k in 0 .5 1; do for s in 640x360 360x640; do python $fx $e --still $k --size $s --out /tmp/x.png || exit 1; done; done; done
+          python $fx portal --size 640x360 --out /tmp/portal.mp4
+      - name: Every skill has a name and description
+        run: for d in plugins/*/skills/*/; do grep -q "^name: $(basename $d)$" $d/SKILL.md && grep -q '^description:' $d/SKILL.md || { echo "bad $d"; exit 1; }; done

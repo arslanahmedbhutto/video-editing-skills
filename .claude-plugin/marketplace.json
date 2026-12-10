@@ -1,0 +1,16 @@
+{
+  "name": "arslan-core-ai",
+  "owner": {
+    "name": "Arslan Core AI"
+  },
+  "plugins": [
+    {
+      "name": "arslan-video-editing",
+      "source": "./plugins/arslan-video-editing",
+      "description": "Video editing skills: lecture builder, voice clean, camera polish, retake cut, Shorts/Reels and 20 motion effects that render from code."
+    }
+  ],
+  "metadata": {
+    "description": "Video editing skills for Claude, Antigravity and Codex."
+  }
+}

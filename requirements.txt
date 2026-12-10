@@ -1,0 +1,7 @@
+numpy
+pillow>=10.1
+# for video input, the lecture pipeline and speaker cut-outs
+av
+onnxruntime
+# for the lecture pipeline only
+openai-whisper

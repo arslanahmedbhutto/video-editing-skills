@@ -1,0 +1,15 @@
+# local only: private originals and big binaries
+_local/
+*.exe
+__pycache__/
+node_modules/
+package.json
+package-lock.json
+# work files and renders
+lec/
+examples/*/clips/
+*.mp4
+*.mov
+*.wav
+*.npy
+*.onnx

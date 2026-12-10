@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Mini lecture deck</title>
+<!-- What the capture scripts expect: .slide elements, .step elements inside them, ArrowRight = next step, Home = first slide -->
+<style>
+*{box-sizing:border-box;margin:0}body{background:#f4f1ea;font-family:"Segoe UI",Arial,sans-serif;color:#141c34;overflow:hidden}
+.slide{position:absolute;inset:0;padding:90px 110px;display:none}.slide.active{display:block}
+.k{font-weight:700;font-size:34px;color:#b56c08;letter-spacing:1px}h1{font-weight:900;font-size:100px;margin:10px 0 50px;line-height:1.05}
+.step{opacity:0;transform:translateX(40px);transition:.5s}.step.on{opacity:1;transform:none}
+.card{background:#fff;border:2px solid #d9deea;border-radius:28px;padding:38px 46px;font-size:52px;font-weight:600;margin-bottom:28px}
+.row{display:flex;gap:28px}.row .card{flex:1;font-size:44px;border-top:10px solid #4a6fdc}.row .card:last-child{border-top-color:#f6ad3c}
+.opt{cursor:pointer}.opt.ok{background:#1ca876;color:#fff}b{color:#b56c08}
+</style>
+<section class="slide"><p class="k">MINI LECTURE</p><h1>What is machine learning?</h1><div class="card step">One idea, two minutes, no code.</div></section>
+<section class="slide"><p class="k">DEFINITION</p><h1>Learning from examples</h1><div class="card step">Machine learning <b>finds patterns in examples</b>, then uses them to predict.</div>
+<div class="row"><div class="card step">1 · Collect data</div><div class="card step">2 · Train a model</div><div class="card step">3 · Make predictions</div></div></section>
+<section class="slide"><p class="k">QUICK CHECK</p><h1>Which one uses machine learning?</h1><div class="card opt step">A calculator</div><div class="card opt step" data-ok="1">A spam filter that learns from your emails</div></section>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0,k=0;
+const draw=()=>S.forEach((s,n)=>{s.classList.toggle('active',n===i);if(n===i)s.querySelectorAll('.step').forEach((e,j)=>e.classList.toggle('on',j<k))});
+addEventListener('keydown',e=>{const n=S[i].querySelectorAll('.step').length;
+ if(e.key==='Home'){i=k=0;document.querySelectorAll('.ok').forEach(x=>x.classList.remove('ok'))}
+ if(e.key==='ArrowRight'){if(k<n)k++;else if(i<S.length-1){i++;k=0}}
+ if(e.key==='ArrowLeft'){if(k)k--;else if(i){i--;k=S[i].querySelectorAll('.step').length}}draw()});
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>o.dataset.ok&&o.classList.add('ok'));draw();
+</script></html>

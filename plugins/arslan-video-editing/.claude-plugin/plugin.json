@@ -1,0 +1,21 @@
+{
+  "name": "arslan-video-editing",
+  "version": "2.0.0",
+  "description": "26 video editing skills: lecture builder, voice clean, camera polish, retake cut, Shorts/Reels, and 20 motion effects that render from code as slash commands.",
+  "author": {
+    "name": "Arslan Core AI",
+    "url": "https://github.com/arslanahmedbhutto"
+  },
+  "homepage": "https://github.com/arslanahmedbhutto/video-editing-skills",
+  "repository": "https://github.com/arslanahmedbhutto/video-editing-skills",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "ffmpeg",
+    "motion-graphics",
+    "youtube-shorts",
+    "reels",
+    "lecture",
+    "voice-cleanup"
+  ]
+}
