@@ -13,3 +13,4 @@ examples/*/clips/
 *.wav
 *.npy
 *.onnx
+config.bat

@@ -9,7 +9,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core && pip install numpy pillow
+      - name: Install
+        run: |
+          pip install numpy pillow imageio-ffmpeg && echo "FFMPEG=$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
       - name: Scripts compile
         run: python -m compileall -q plugins tools install.py && for f in plugins/*/skills/lecture-edit/scripts/*.js; do node --check "$f"; done
       - name: Every effect renders in both shapes
